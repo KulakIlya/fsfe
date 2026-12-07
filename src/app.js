@@ -22,9 +22,10 @@ webSocketServer.on('connection', (ws) => {
   const numClients = webSocketServer.clients.size;
   console.log('numClients', numClients);
 
+  wss.broadcast(`Current visitors: ${numClients}`);
+
   if (ws.readyState === ws.OPEN) {
     ws.send('Welcome');
-    ws.send(`numClients: ${numClients}`);
   }
 
   ws.on('close', () => {
