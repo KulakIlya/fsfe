@@ -24,6 +24,7 @@ webSocketServer.on('connection', (ws) => {
 
   if (ws.readyState === ws.OPEN) {
     ws.send('Welcome');
+    ws.send(`numClients: ${numClients}`);
   }
 
   ws.on('close', () => {
